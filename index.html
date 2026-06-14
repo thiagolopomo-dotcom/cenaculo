@@ -3,35 +3,88 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nexus — Guia do Cliente</title>
+<meta name="description" content="Cenáculo — Um lugar de encontro, oração e evangelismo. Venha ao encontro do amor de Deus.">
+<title>Cenáculo — Lugar de Encontro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --navy: #0f1b3c;
-    --navy-mid: #1a2d5a;
-    --teal: #0e8a8a;
-    --teal-light: #14b5b5;
-    --pink: #e0427a;
-    --gold: #e8b84b;
-    --white: #f8f7f3;
-    --text: #e2dfd6;
-    --muted: #7a8ba8;
-    --card-bg: rgba(255,255,255,0.04);
-    --border: rgba(255,255,255,0.08);
+    --deep: #1a0f2e;
+    --deep-mid: #2d1b4e;
+    --purple: #6b3fa0;
+    --purple-light: #9b6fd4;
+    --gold: #c9a227;
+    --gold-light: #e8c85a;
+    --cream: #f5f0e8;
+    --warm: #e8dfc8;
+    --text: #e8e0d0;
+    --muted: #a898c0;
+    --card: rgba(255,255,255,0.05);
+    --border: rgba(201,162,39,0.2);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   html { scroll-behavior: smooth; }
 
   body {
-    background: var(--navy);
+    background: var(--deep);
     color: var(--text);
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-weight: 300;
     overflow-x: hidden;
   }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(26,15,46,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold-light); }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--deep) !important;
+    padding: 0.5rem 1.4rem;
+    border-radius: 2rem;
+    font-weight: 500 !important;
+    transition: opacity 0.3s !important;
+  }
+
+  .nav-cta:hover { opacity: 0.85; color: var(--deep) !important; }
 
   /* ─── HERO ─── */
   .hero {
@@ -41,1434 +94,1229 @@
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 4rem 2rem;
+    padding: 6rem 2rem 4rem;
     position: relative;
     overflow: hidden;
   }
 
-  .hero::before {
-    content: '';
+  .hero-bg {
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse 60% 50% at 30% 20%, rgba(14,138,138,0.18) 0%, transparent 60%),
-      radial-gradient(ellipse 50% 40% at 75% 80%, rgba(224,66,122,0.12) 0%, transparent 60%),
-      radial-gradient(ellipse 80% 60% at 50% 50%, rgba(26,45,90,0.5) 0%, transparent 80%);
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(107,63,160,0.35) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 50% 80%, rgba(201,162,39,0.12) 0%, transparent 60%);
   }
 
-  .grid-bg {
+  .candle-glow {
     position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(14,138,138,0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(14,138,138,0.05) 1px, transparent 1px);
-    background-size: 60px 60px;
-    animation: gridDrift 20s linear infinite;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 80px;
+    background: linear-gradient(to bottom, var(--gold-light), transparent);
+    border-radius: 2px;
+    animation: flicker 2.5s ease-in-out infinite;
   }
 
-  @keyframes gridDrift {
-    0% { transform: translate(0,0); }
-    100% { transform: translate(60px, 60px); }
+  .candle-glow::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 18px;
+    background: radial-gradient(ellipse at center, #fff9c4 0%, var(--gold-light) 40%, rgba(201,162,39,0) 100%);
+    border-radius: 50% 50% 40% 40%;
+    animation: flicker 2.5s ease-in-out infinite;
   }
 
-  .hero-content { position: relative; z-index: 1; }
-
-  .hero-logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 3rem;
-    opacity: 0;
-    animation: fadeUp 0.8s 0.2s forwards;
+  .candle-glow::after {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, rgba(232,200,90,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: flicker 2.5s ease-in-out infinite;
   }
 
-  .hero-logo-brain {
-    width: 48px;
-    height: 48px;
-    background: linear-gradient(135deg, #e0427a, #e8b84b);
-    border-radius: 50% 50% 50% 30%;
+  @keyframes flicker {
+    0%, 100% { opacity: 1; transform: translateX(-50%) scaleX(1); }
+    25% { opacity: 0.9; transform: translateX(-50%) scaleX(0.97); }
+    50% { opacity: 1; transform: translateX(-50%) scaleX(1.02); }
+    75% { opacity: 0.95; transform: translateX(-50%) scaleX(0.98); }
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 760px; }
+
+  .hero-eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.4rem;
-    box-shadow: 0 0 30px rgba(224,66,122,0.4);
-    animation: pulse 3s ease-in-out infinite;
+    gap: 1rem;
   }
 
-  @keyframes pulse {
-    0%, 100% { box-shadow: 0 0 30px rgba(224,66,122,0.4); }
-    50% { box-shadow: 0 0 60px rgba(224,66,122,0.7); }
-  }
-
-  .hero-logo-text {
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 500;
-    font-size: 1.5rem;
-    letter-spacing: 0.1em;
-    color: var(--white);
+  .hero-eyebrow::before,
+  .hero-eyebrow::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
   }
 
   .hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2.8rem, 7vw, 5.5rem);
-    font-weight: 700;
-    line-height: 1.1;
-    color: var(--white);
-    margin-bottom: 1.5rem;
-    opacity: 0;
-    animation: fadeUp 0.8s 0.4s forwards;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+    letter-spacing: -0.01em;
   }
 
   .hero h1 em {
     font-style: italic;
-    color: var(--teal-light);
+    color: var(--gold-light);
   }
 
   .hero-sub {
-    font-size: 1.1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-style: italic;
     color: var(--muted);
-    max-width: 480px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-verse {
+    font-size: 0.9rem;
+    color: var(--warm);
+    opacity: 0.75;
     line-height: 1.7;
-    margin-bottom: 3rem;
-    opacity: 0;
-    animation: fadeUp 0.8s 0.6s forwards;
+    max-width: 520px;
+    margin: 0 auto 3rem;
+    font-style: italic;
   }
 
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: rgba(14,138,138,0.15);
-    border: 1px solid rgba(14,138,138,0.3);
-    border-radius: 100px;
-    padding: 0.5rem 1.25rem;
-    font-size: 0.8rem;
+  .hero-verse cite {
+    display: block;
+    font-style: normal;
+    color: var(--gold);
+    font-size: 0.78rem;
     letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--teal-light);
-    opacity: 0;
-    animation: fadeUp 0.8s 0.8s forwards;
+    margin-top: 0.5rem;
+    font-family: 'Inter', sans-serif;
   }
 
-  .hero-badge::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    background: var(--teal-light);
-    border-radius: 50%;
-    animation: blink 2s ease-in-out infinite;
-  }
-
-  @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.2; }
-  }
-
-  .hero-scroll {
-    position: absolute;
-    bottom: 2.5rem;
-    left: 50%;
-    transform: translateX(-50%);
+  .hero-actions {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    opacity: 0;
-    animation: fadeIn 1s 1.5s forwards;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
   }
 
-  .scroll-line {
-    width: 1px;
-    height: 50px;
-    background: linear-gradient(to bottom, transparent, var(--teal));
-    animation: scrollDown 2s ease-in-out infinite;
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    color: var(--deep);
+    padding: 0.9rem 2.2rem;
+    border-radius: 3rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 24px rgba(201,162,39,0.3);
   }
 
-  @keyframes scrollDown {
-    0% { transform: scaleY(0); transform-origin: top; }
-    50% { transform: scaleY(1); transform-origin: top; }
-    51% { transform: scaleY(1); transform-origin: bottom; }
-    100% { transform: scaleY(0); transform-origin: bottom; }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(201,162,39,0.45);
   }
 
-  .scroll-text {
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  /* ─── NAV DOTS ─── */
-  .nav-dots {
-    position: fixed;
-    right: 2rem;
-    top: 50%;
-    transform: translateY(-50%);
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    z-index: 100;
-  }
-
-  .nav-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--border);
-    border: 1px solid var(--muted);
-    cursor: pointer;
-    transition: all 0.3s;
-    position: relative;
-  }
-
-  .nav-dot.active,
-  .nav-dot:hover {
-    background: var(--teal);
-    border-color: var(--teal);
-    transform: scale(1.4);
-  }
-
-  .nav-dot::after {
-    content: attr(data-label);
-    position: absolute;
-    right: 1.5rem;
-    top: 50%;
-    transform: translateY(-50%);
-    background: var(--navy-mid);
+  .btn-ghost {
     border: 1px solid var(--border);
-    padding: 0.25rem 0.75rem;
-    border-radius: 4px;
-    font-size: 0.7rem;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s;
-    color: var(--text);
+    color: var(--warm);
+    padding: 0.9rem 2.2rem;
+    border-radius: 3rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: border-color 0.3s, color 0.3s;
   }
 
-  .nav-dot:hover::after { opacity: 1; }
-
-  /* ─── SECTIONS ─── */
-  .section {
-    padding: 7rem 2rem;
-    max-width: 1100px;
-    margin: 0 auto;
-    position: relative;
+  .btn-ghost:hover {
+    border-color: var(--gold);
+    color: var(--gold-light);
   }
 
-  .section-inner {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
+  /* ─── SECTION BASE ─── */
+  section { padding: 6rem 2rem; }
 
-  .section-inner.visible {
-    opacity: 1;
-    transform: none;
-  }
+  .container { max-width: 1100px; margin: 0 auto; }
 
   .section-label {
-    font-size: 0.7rem;
-    letter-spacing: 0.25em;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
     text-transform: uppercase;
-    color: var(--teal);
-    margin-bottom: 0.75rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.8rem;
   }
 
-  .section-label::before {
+  .section-label::after {
     content: '';
-    width: 30px;
+    flex: 1;
+    max-width: 60px;
     height: 1px;
-    background: var(--teal);
+    background: var(--gold);
+    opacity: 0.4;
   }
 
-  .section-title {
-    font-family: 'Playfair Display', serif;
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
     font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 700;
-    color: var(--white);
+    font-weight: 300;
+    color: var(--cream);
     line-height: 1.2;
-    margin-bottom: 2rem;
   }
 
-  .section-desc {
-    font-size: 1.05rem;
-    line-height: 1.85;
+  /* ─── SOBRE ─── */
+  .sobre {
+    background: linear-gradient(180deg, var(--deep) 0%, var(--deep-mid) 100%);
+  }
+
+  .sobre-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .sobre-text p {
     color: var(--muted);
-    max-width: 700px;
-    margin-bottom: 3rem;
+    line-height: 1.9;
+    margin-bottom: 1.2rem;
+    font-size: 1rem;
   }
 
-  /* ─── PILLARS ─── */
-  .pillars {
+  .sobre-text p strong {
+    color: var(--warm);
+    font-weight: 500;
+  }
+
+  .sobre-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .cross-icon {
+    width: 120px;
+    height: 120px;
+    position: relative;
+    margin: 0 auto;
+  }
+
+  .cross-icon::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--gold-light), var(--gold));
+    border-radius: 2px;
+  }
+
+  .cross-icon::after {
+    content: '';
+    position: absolute;
+    top: 30%; left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(to right, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+    border-radius: 2px;
+  }
+
+  .cross-glow {
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    background: radial-gradient(circle, rgba(201,162,39,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.1); opacity: 1; }
+  }
+
+  .sobre-pillars {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .pillar {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem;
+    text-align: center;
+  }
+
+  .pillar-icon {
+    font-size: 1.4rem;
+    margin-bottom: 0.6rem;
+    display: block;
+  }
+
+  .pillar h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+  }
+
+  .pillar p {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.5;
+    margin: 0 !important;
+  }
+
+  /* ─── MISSÃO ─── */
+  .missao {
+    background: var(--deep);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .missao::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(107,63,160,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .missao-cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
     margin-top: 3rem;
   }
 
-  .pillar-card {
-    background: var(--card-bg);
+  .missao-card {
+    background: var(--card);
     border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 2rem;
+    padding: 2rem 1.6rem;
     position: relative;
     overflow: hidden;
     transition: transform 0.3s, border-color 0.3s;
-    cursor: default;
   }
 
-  .pillar-card::before {
+  .missao-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(201,162,39,0.4);
+  }
+
+  .missao-card::before {
     content: '';
     position: absolute;
     top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--teal), var(--pink));
-    transform: scaleX(0);
-    transition: transform 0.4s;
-  }
-
-  .pillar-card:hover { transform: translateY(-6px); border-color: rgba(14,138,138,0.3); }
-  .pillar-card:hover::before { transform: scaleX(1); }
-
-  .pillar-icon {
-    width: 52px;
-    height: 52px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.5rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .pillar-icon.bot { background: rgba(14,138,138,0.15); }
-  .pillar-icon.dash { background: rgba(232,184,75,0.15); }
-  .pillar-icon.doc { background: rgba(224,66,122,0.15); }
-
-  .pillar-card h3 {
-    font-weight: 500;
-    font-size: 1rem;
-    color: var(--white);
-    margin-bottom: 0.75rem;
-    letter-spacing: 0.02em;
-  }
-
-  .pillar-card p {
-    font-size: 0.87rem;
-    line-height: 1.7;
-    color: var(--muted);
-  }
-
-  /* ─── STEPS ─── */
-  .steps {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    margin-top: 2rem;
-  }
-
-  .step {
-    display: flex;
-    gap: 2rem;
-    position: relative;
-    padding-bottom: 2.5rem;
-  }
-
-  .step:last-child { padding-bottom: 0; }
-
-  .step-left {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    flex-shrink: 0;
-  }
-
-  .step-num {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--teal), var(--teal-light));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 500;
-    font-size: 0.85rem;
-    color: var(--navy);
-    flex-shrink: 0;
-    z-index: 1;
-  }
-
-  .step-line {
-    width: 1px;
-    flex: 1;
-    background: linear-gradient(to bottom, var(--teal), rgba(14,138,138,0.1));
-    margin-top: 0.5rem;
-  }
-
-  .step:last-child .step-line { display: none; }
-
-  .step-body {
-    padding-top: 0.6rem;
-  }
-
-  .step-body h4 {
-    font-weight: 500;
-    color: var(--white);
-    margin-bottom: 0.4rem;
-    font-size: 0.95rem;
-  }
-
-  .step-body p {
-    font-size: 0.87rem;
-    color: var(--muted);
-    line-height: 1.7;
-  }
-
-  /* ─── CALLOUT ─── */
-  .callout {
-    border-radius: 12px;
-    padding: 1.5rem 2rem;
-    display: flex;
-    gap: 1rem;
-    margin: 2rem 0;
-  }
-
-  .callout.warning {
-    background: rgba(232,184,75,0.08);
-    border: 1px solid rgba(232,184,75,0.2);
-  }
-
-  .callout.tip {
-    background: rgba(14,138,138,0.08);
-    border: 1px solid rgba(14,138,138,0.2);
-  }
-
-  .callout.info {
-    background: rgba(100,130,255,0.08);
-    border: 1px solid rgba(100,130,255,0.2);
-  }
-
-  .callout-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
-
-  .callout-content h5 {
-    font-weight: 500;
-    font-size: 0.85rem;
-    margin-bottom: 0.4rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-
-  .callout.warning h5 { color: var(--gold); }
-  .callout.tip h5 { color: var(--teal-light); }
-  .callout.info h5 { color: #8aa4ff; }
-
-  .callout-content p {
-    font-size: 0.85rem;
-    line-height: 1.7;
-    color: var(--muted);
-  }
-
-  /* ─── TABLE ─── */
-  .fancy-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 2rem 0;
-    font-size: 0.87rem;
-  }
-
-  .fancy-table th {
-    text-align: left;
-    padding: 0.75rem 1.25rem;
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--muted);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .fancy-table td {
-    padding: 1rem 1.25rem;
-    border-bottom: 1px solid rgba(255,255,255,0.04);
-    color: var(--text);
-    line-height: 1.6;
-    vertical-align: top;
-  }
-
-  .fancy-table tr:hover td {
-    background: rgba(255,255,255,0.02);
-  }
-
-  .fancy-table td:first-child {
-    font-weight: 500;
-    color: var(--white);
-  }
-
-  /* ─── CHAT MOCKUP ─── */
-  .chat-mockup {
-    background: #1a2535;
-    border-radius: 20px;
-    padding: 1.5rem;
-    max-width: 420px;
-    margin: 2.5rem auto;
-    border: 1px solid var(--border);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-  }
-
-  .chat-header {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 1.5rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .chat-avatar {
-    width: 36px;
-    height: 36px;
-    background: linear-gradient(135deg, var(--pink), var(--gold));
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1rem;
-  }
-
-  .chat-header-info h5 {
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--white);
-  }
-
-  .chat-header-info span {
-    font-size: 0.72rem;
-    color: #4caf7d;
-  }
-
-  .chat-messages { display: flex; flex-direction: column; gap: 0.75rem; }
-
-  .msg {
-    max-width: 85%;
-    padding: 0.75rem 1rem;
-    border-radius: 14px;
-    font-size: 0.82rem;
-    line-height: 1.6;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--purple-light));
     opacity: 0;
-    transform: translateY(10px);
-    transition: opacity 0.4s, transform 0.4s;
+    transition: opacity 0.3s;
   }
 
-  .msg.visible { opacity: 1; transform: none; }
+  .missao-card:hover::before { opacity: 1; }
 
-  .msg.bot {
-    background: rgba(255,255,255,0.06);
-    border-radius: 4px 14px 14px 14px;
-    color: var(--text);
-    align-self: flex-start;
+  .card-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--gold);
+    opacity: 0.3;
+    line-height: 1;
+    margin-bottom: 0.8rem;
   }
 
-  .msg.user {
-    background: linear-gradient(135deg, rgba(14,138,138,0.4), rgba(14,138,138,0.2));
-    border-radius: 14px 14px 4px 14px;
-    color: var(--white);
-    align-self: flex-end;
+  .missao-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--cream);
+    margin-bottom: 0.8rem;
   }
 
-  .msg .q-label {
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    color: var(--teal-light);
-    margin-bottom: 0.25rem;
+  .missao-card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* ─── VERSÍCULO ─── */
+  .versiculo {
+    background: linear-gradient(135deg, var(--deep-mid) 0%, rgba(107,63,160,0.2) 50%, var(--deep-mid) 100%);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .versiculo-container { max-width: 800px; margin: 0 auto; }
+
+  .quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem;
+    color: var(--gold);
+    opacity: 0.2;
+    line-height: 0.5;
+    margin-bottom: 1.5rem;
     display: block;
   }
 
-  .msg-time {
-    font-size: 0.65rem;
-    color: rgba(255,255,255,0.3);
-    text-align: right;
-    margin-top: 0.25rem;
+  .versiculo blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
   }
 
-  /* ─── PERGUNTAS OURO ─── */
-  .gold-questions {
+  .versiculo cite {
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-style: normal;
+  }
+
+  .devocional-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    margin-top: 2rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 4rem;
+    text-align: left;
   }
 
-  .gold-q {
-    background: var(--card-bg);
+  .devocional-card {
+    background: rgba(255,255,255,0.03);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 1.25rem 1.5rem;
+    padding: 1.5rem;
+    transition: border-color 0.3s;
+  }
+
+  .devocional-card:hover { border-color: rgba(201,162,39,0.35); }
+
+  .devocional-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .devocional-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    color: var(--cream);
+    margin-bottom: 0.6rem;
+  }
+
+  .devocional-card p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ─── EVENTOS ─── */
+  .eventos { background: var(--deep); }
+
+  .eventos-list {
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .evento-item {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    align-items: center;
+    gap: 2rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
     transition: border-color 0.3s, transform 0.3s;
   }
 
-  .gold-q:hover {
-    border-color: rgba(232,184,75,0.3);
-    transform: translateY(-3px);
+  .evento-item:hover {
+    border-color: rgba(201,162,39,0.35);
+    transform: translateX(4px);
   }
 
-  .gold-q .dim {
-    font-size: 0.68rem;
+  .evento-date {
+    text-align: center;
+  }
+
+  .evento-date .day {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+
+  .evento-date .month {
+    font-size: 0.7rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .evento-info h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+  }
+
+  .evento-info p {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .evento-badge {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.9rem;
+    border-radius: 2rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  /* ─── ORAÇÃO ─── */
+  .oracao {
+    background: linear-gradient(180deg, var(--deep) 0%, var(--deep-mid) 100%);
+    text-align: center;
+  }
+
+  .oracao .container { max-width: 640px; }
+
+  .oracao p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    font-size: 1rem;
+  }
+
+  .prayer-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: left;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-group label {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .form-group input,
+  .form-group textarea {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    transition: border-color 0.3s;
+    resize: none;
+    outline: none;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: rgba(201,162,39,0.5);
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    color: rgba(168,152,192,0.5);
+  }
+
+  .prayer-form button {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--deep);
+    border: none;
+    padding: 1rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: transform 0.3s, box-shadow 0.3s;
+    margin-top: 0.5rem;
+  }
+
+  .prayer-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(201,162,39,0.35);
+  }
+
+  /* ─── COMUNIDADE ─── */
+  .comunidade {
+    background: var(--deep);
+    padding: 5rem 2rem;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  .testimonials {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .testimonial {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem;
+    position: relative;
+  }
+
+  .testimonial::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    color: var(--gold);
+    opacity: 0.3;
+    position: absolute;
+    top: 0.8rem;
+    left: 1.2rem;
+    line-height: 1;
+  }
+
+  .testimonial p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.8;
+    font-style: italic;
+    margin-top: 1rem;
+  }
+
+  .testimonial-author {
+    margin-top: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .author-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    color: white;
+    font-weight: 500;
+  }
+
+  .author-info strong {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--cream);
+    font-weight: 500;
+  }
+
+  .author-info span {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  /* ─── CTA FINAL ─── */
+  .cta-final {
+    background: linear-gradient(135deg, var(--deep-mid) 0%, rgba(107,63,160,0.3) 50%, var(--deep-mid) 100%);
+    text-align: center;
+    padding: 7rem 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .cta-final h2 {
+    margin-bottom: 1rem;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .cta-final p {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: rgba(0,0,0,0.3);
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
     color: var(--gold);
     margin-bottom: 0.5rem;
   }
 
-  .gold-q p {
-    font-size: 0.82rem;
-    color: var(--text);
-    line-height: 1.6;
+  .footer-verse {
+    font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-  }
-
-  .gold-q .measure {
-    font-size: 0.72rem;
     color: var(--muted);
-    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
   }
 
-  /* ─── DASHBOARD ─── */
-  .risk-cards {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
-    margin: 2rem 0;
-  }
-
-  .risk-card {
-    border-radius: 12px;
-    padding: 1.25rem;
-    text-align: center;
-    border: 1px solid;
-  }
-
-  .risk-card.green { background: rgba(76,175,125,0.1); border-color: rgba(76,175,125,0.3); }
-  .risk-card.yellow { background: rgba(232,184,75,0.1); border-color: rgba(232,184,75,0.3); }
-  .risk-card.red { background: rgba(220,80,80,0.1); border-color: rgba(220,80,80,0.3); }
-  .risk-card.pink { background: rgba(224,66,122,0.1); border-color: rgba(224,66,122,0.3); }
-
-  .risk-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    margin: 0 auto 0.75rem;
-  }
-
-  .risk-card.green .risk-dot { background: #4caf7d; }
-  .risk-card.yellow .risk-dot { background: var(--gold); }
-  .risk-card.red .risk-dot { background: #dc5050; }
-  .risk-card.pink .risk-dot { background: var(--pink); }
-
-  .risk-card h4 {
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--white);
-    margin-bottom: 0.25rem;
-  }
-
-  .risk-card p {
-    font-size: 0.75rem;
-    color: var(--muted);
-    line-height: 1.5;
-  }
-
-  /* ─── PRIVACY GRID ─── */
-  .privacy-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-    margin-top: 2rem;
-  }
-
-  .privacy-col h4 {
-    font-size: 0.8rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-  }
-
-  .privacy-col.yes h4 { color: #4caf7d; }
-  .privacy-col.no h4 { color: var(--pink); }
-
-  .privacy-item {
+  .footer-links {
     display: flex;
-    gap: 0.75rem;
-    align-items: flex-start;
-    margin-bottom: 0.75rem;
-    font-size: 0.85rem;
-    color: var(--muted);
-    line-height: 1.6;
-  }
-
-  .privacy-item::before {
-    flex-shrink: 0;
-    margin-top: 0.15rem;
-    font-size: 0.9rem;
-  }
-
-  .privacy-col.yes .privacy-item::before { content: '✓'; color: #4caf7d; }
-  .privacy-col.no .privacy-item::before { content: '✕'; color: var(--pink); }
-
-  /* ─── COMPLIANCE BADGES ─── */
-  .compliance-badges {
-    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    list-style: none;
+    margin-bottom: 2rem;
     flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 2rem;
   }
 
-  .badge {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: rgba(76,175,125,0.1);
-    border: 1px solid rgba(76,175,125,0.25);
-    border-radius: 8px;
-    padding: 0.5rem 1rem;
-    font-size: 0.8rem;
-    color: #4caf7d;
+  .footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.82rem;
+    transition: color 0.3s;
   }
 
-  /* ─── SECTION DIVIDER ─── */
+  .footer-links a:hover { color: var(--gold-light); }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: rgba(168,152,192,0.5);
+  }
+
+  /* ─── DIVIDER ─── */
   .divider {
     height: 1px;
     background: linear-gradient(to right, transparent, var(--border), transparent);
-    margin: 0 2rem;
+    margin: 0 auto;
+    max-width: 300px;
   }
 
-  /* ─── LAUDO SECTION ─── */
-  .laudo-steps {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    margin-top: 2rem;
+  /* ─── MOBILE NAV TOGGLE ─── */
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
   }
 
-  .laudo-step {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1.5rem;
-    text-align: center;
-    transition: transform 0.3s;
-  }
-
-  .laudo-step:hover { transform: translateY(-4px); }
-
-  .laudo-step-num {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: rgba(14,138,138,0.15);
-    border: 1px solid rgba(14,138,138,0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.8rem;
-    color: var(--teal-light);
-    margin: 0 auto 1rem;
-  }
-
-  .laudo-step h4 {
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--white);
-    margin-bottom: 0.5rem;
-  }
-
-  .laudo-step p {
-    font-size: 0.78rem;
-    color: var(--muted);
-    line-height: 1.6;
-  }
-
-  /* ─── FOOTER ─── */
-  .footer {
-    text-align: center;
-    padding: 4rem 2rem;
-    border-top: 1px solid var(--border);
-  }
-
-  .footer-logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 1rem;
-  }
-
-  .footer p {
-    font-size: 0.8rem;
-    color: var(--muted);
-    line-height: 1.7;
-  }
-
-  /* ─── UTILS ─── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+  .nav-toggle span {
+    width: 22px;
+    height: 2px;
+    background: var(--muted);
+    border-radius: 2px;
+    transition: 0.3s;
   }
 
   /* ─── RESPONSIVE ─── */
-  @media (max-width: 768px) {
-    .pillars { grid-template-columns: 1fr; }
-    .gold-questions { grid-template-columns: 1fr; }
-    .risk-cards { grid-template-columns: repeat(2, 1fr); }
-    .privacy-grid { grid-template-columns: 1fr; }
-    .laudo-steps { grid-template-columns: 1fr; }
-    .nav-dots { display: none; }
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .nav-toggle { display: flex; }
+
+    .sobre-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .sobre-visual { order: -1; }
+
+    .missao-cards { grid-template-columns: 1fr; }
+    .devocional-grid { grid-template-columns: 1fr; }
+    .testimonials { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+
+    .evento-item { grid-template-columns: 60px 1fr; }
+    .evento-badge { display: none; }
+
+    .sobre-pillars { flex-direction: column; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 4rem 1.2rem; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .hero-actions { flex-direction: column; align-items: center; }
+    .btn-primary, .btn-ghost { width: 100%; max-width: 280px; text-align: center; }
+  }
+
+  /* ─── FADE IN ANIMATION ─── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
   }
 </style>
 </head>
 <body>
 
-<!-- NAV DOTS -->
-<nav class="nav-dots" id="navDots">
-  <div class="nav-dot active" data-label="Início" onclick="scrollTo(0)" data-section="0"></div>
-  <div class="nav-dot" data-label="Visão Geral" data-section="1"></div>
-  <div class="nav-dot" data-label="Onboarding" data-section="2"></div>
-  <div class="nav-dot" data-label="Departamentos" data-section="3"></div>
-  <div class="nav-dot" data-label="Colaboradores" data-section="4"></div>
-  <div class="nav-dot" data-label="Bot WhatsApp" data-section="5"></div>
-  <div class="nav-dot" data-label="Dashboard" data-section="6"></div>
-  <div class="nav-dot" data-label="Laudo NR-1" data-section="7"></div>
-  <div class="nav-dot" data-label="Privacidade" data-section="8"></div>
+<!-- ─── NAVBAR ─── -->
+<nav>
+  <a href="#inicio" class="nav-logo">✦ Cenáculo</a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#missao">Missão</a></li>
+    <li><a href="#palavra">Palavra</a></li>
+    <li><a href="#eventos">Eventos</a></li>
+    <li><a href="#comunidade">Comunidade</a></li>
+    <li><a href="#oracao" class="nav-cta">Pedido de Oração</a></li>
+  </ul>
+  <div class="nav-toggle" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
 </nav>
 
-<!-- HERO -->
-<section class="hero" id="sec0">
-  <div class="grid-bg"></div>
+<!-- ─── HERO ─── -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="candle-glow"></div>
   <div class="hero-content">
-    <div class="hero-logo">
-      <div class="hero-logo-brain">🧠</div>
-      <span class="hero-logo-text">Nexus</span>
-    </div>
-    <h1>Guia <em>Completo</em><br>do Sistema</h1>
-    <p class="hero-sub">Tudo o que você precisa para configurar, operar e extrair o máximo da plataforma de saúde psicossocial.</p>
-    <div class="hero-badge">Para Clientes · Versão 1.0 · Maio de 2026</div>
-  </div>
-  <div class="hero-scroll">
-    <span class="scroll-text">rolar</span>
-    <div class="scroll-line"></div>
-  </div>
-</section>
-
-<!-- 1.1 VISÃO GERAL -->
-<div class="divider"></div>
-<section id="sec1" class="section">
-  <div class="section-inner">
-    <div class="section-label">Seção 1.1</div>
-    <h2 class="section-title">Visão Geral<br>do Produto</h2>
-    <p class="section-desc">O Nexus é uma plataforma SaaS B2B de saúde mental ocupacional desenvolvida para ajudar empresas brasileiras a cumprir as obrigações da NR-1 e a Portaria MTE 1.419/2024, que tornam obrigatório o monitoramento contínuo de fatores de risco psicossociais no trabalho.</p>
-
-    <div class="callout info">
-      <div class="callout-icon">📋</div>
-      <div class="callout-content">
-        <h5>O que é a NR-1 Anexo I?</h5>
-        <p>A NR-1, com a inclusão do Anexo I pela Portaria 1.419/2024, torna obrigatório o mapeamento e monitoramento contínuo dos fatores de risco psicossociais no trabalho para <strong style="color: var(--teal-light)">todas as empresas com CLT a partir de maio de 2025</strong>. O descumprimento sujeita a empresa a autuações, interdições e multas. O Nexus automatiza integralmente a coleta, análise e evidenciação exigidas.</p>
-      </div>
-    </div>
-
-    <h3 style="font-family: 'Playfair Display', serif; color: var(--white); font-size: 1.4rem; margin: 2.5rem 0 1.5rem;">Os Três Pilares do Nexus</h3>
-
-    <div class="pillars">
-      <div class="pillar-card">
-        <div class="pillar-icon bot">🤖</div>
-        <h3>Bot WhatsApp</h3>
-        <p>Coleta semanal automatizada via WhatsApp Business API. O colaborador responde 5 perguntas em menos de 2 minutos, sem sair do aplicativo que já usa.</p>
-      </div>
-      <div class="pillar-card">
-        <div class="pillar-icon dash">📊</div>
-        <h3>Dashboard RH</h3>
-        <p>Painel analítico com scores por departamento, tendências temporais, alertas de risco e indicadores de engajamento. Atualizado semanalmente.</p>
-      </div>
-      <div class="pillar-card">
-        <div class="pillar-icon doc">📄</div>
-        <h3>Laudo NR-1</h3>
-        <p>Documento de conformidade com hash SHA-256, trilha de auditoria e espaço para assinaturas. Aceito como evidência de GRO-PGR pelo MTE.</p>
-      </div>
+    <div class="hero-eyebrow">Bem-vindo ao</div>
+    <h1>Cenáculo</h1>
+    <p class="hero-sub">Lugar de Encontro, Oração e Transformação</p>
+    <blockquote class="hero-verse">
+      "Onde dois ou três estiverem reunidos em meu nome, aí estou no meio deles."
+      <cite>— Mateus 18:20</cite>
+    </blockquote>
+    <div class="hero-actions">
+      <a href="#sobre" class="btn-primary">Conheça o Cenáculo</a>
+      <a href="#oracao" class="btn-ghost">Enviar Pedido de Oração</a>
     </div>
   </div>
 </section>
 
-<!-- 1.2 ONBOARDING -->
-<div class="divider"></div>
-<section id="sec2" class="section">
-  <div class="section-inner">
-    <div class="section-label">Seção 1.2</div>
-    <h2 class="section-title">Primeiros Passos —<br>Onboarding</h2>
-    <p class="section-desc">O processo de configuração inicial do Nexus leva cerca de 10 minutos. Siga as etapas abaixo para criar a conta da sua empresa e acessar o painel pela primeira vez.</p>
-
-    <div class="steps">
-      <div class="step">
-        <div class="step-left">
-          <div class="step-num">1</div>
-          <div class="step-line"></div>
-        </div>
-        <div class="step-body">
-          <h4>Acesse o painel</h4>
-          <p>Abra <code style="background: rgba(14,138,138,0.15); padding: 0.1rem 0.4rem; border-radius: 4px; font-family: 'DM Mono', monospace; font-size: 0.82rem; color: var(--teal-light)">app.paramim.com.br</code> pelo Chrome ou Edge atualizado.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-left">
-          <div class="step-num">2</div>
-          <div class="step-line"></div>
-        </div>
-        <div class="step-body">
-          <h4>Crie sua conta</h4>
-          <p>Clique em "Criar conta" e preencha: nome da empresa, CNPJ, seu nome completo, e-mail corporativo e senha (mínimo 8 caracteres, com ao menos uma letra maiúscula e um número).</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-left">
-          <div class="step-num">3</div>
-          <div class="step-line"></div>
-        </div>
-        <div class="step-body">
-          <h4>Login automático</h4>
-          <p>O sistema gera automaticamente um JWT de acesso e faz login imediatamente — você não precisa confirmar e-mail nesta versão.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-left">
-          <div class="step-num">4</div>
-        </div>
-        <div class="step-body">
-          <h4>Perfil Administrador</h4>
-          <p>Você já está no Dashboard com acesso total: configurações, colaboradores, gestores, dashboard e laudos.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="callout warning" style="margin-top: 2.5rem;">
-      <div class="callout-icon">⚠️</div>
-      <div class="callout-content">
-        <h5>Credenciais de Acesso</h5>
-        <p>Guarde bem seu e-mail e senha cadastrados. Por segurança, esta versão do sistema não envia e-mail de recuperação de senha. Em caso de perda de acesso, entre em contato com o suporte da Nexus diretamente.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 1.3 DEPARTAMENTOS -->
-<div class="divider"></div>
-<section id="sec3" class="section">
-  <div class="section-inner">
-    <div class="section-label">Seção 1.3</div>
-    <h2 class="section-title">Configurando<br>Departamentos</h2>
-    <p class="section-desc">Os departamentos são a unidade básica de análise no Nexus. Todos os scores, tendências e alertas do Dashboard são agregados por departamento. Configure-os antes de cadastrar colaboradores.</p>
-
-    <div class="callout tip">
-      <div class="callout-icon">💡</div>
-      <div class="callout-content">
-        <h5>Ordem de Configuração</h5>
-        <p>Sempre crie os departamentos antes de cadastrar os colaboradores. Você precisará associar cada colaborador a um departamento no momento do cadastro. Departamentos podem ser renomeados a qualquer momento sem perda de histórico.</p>
-      </div>
-    </div>
-
-    <table class="fancy-table" style="margin-top: 2rem;">
-      <thead>
-        <tr>
-          <th>Departamento</th>
-          <th>Exemplo de Uso</th>
-          <th>Recomendação</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Financeiro</td>
-          <td>Contabilidade, contas a pagar/receber</td>
-          <td style="color: var(--muted)">Monitorar pressão por metas e prazos fiscais</td>
-        </tr>
-        <tr>
-          <td>Operações</td>
-          <td>Produção, logística, manutenção</td>
-          <td style="color: var(--muted)">Atenção a carga física e horários irregulares</td>
-        </tr>
-        <tr>
-          <td>TI / Tecnologia</td>
-          <td>Desenvolvimento, infraestrutura, suporte</td>
-          <td style="color: var(--muted)">Monitorar sobrecarga de demandas e trabalho remoto</td>
-        </tr>
-        <tr>
-          <td>Comercial</td>
-          <td>Vendas, atendimento ao cliente</td>
-          <td style="color: var(--muted)">Verificar pressão por metas e absenteísmo emocional</td>
-        </tr>
-        <tr>
-          <td>RH / Pessoas</td>
-          <td>Recrutamento, treinamento, benefícios</td>
-          <td style="color: var(--muted)">Equipe que suporta outros — atenção ao burnout oculto</td>
-        </tr>
-        <tr>
-          <td>Diretoria</td>
-          <td>C-Level, coordenadores sênior</td>
-          <td style="color: var(--muted)">Mínimo 5 respondentes para não suprimir dados</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<!-- 1.4 COLABORADORES -->
-<div class="divider"></div>
-<section id="sec4" class="section">
-  <div class="section-inner">
-    <div class="section-label">Seção 1.4</div>
-    <h2 class="section-title">Cadastrando<br>Colaboradores</h2>
-    <p class="section-desc">Você pode cadastrar colaboradores individualmente ou em lote via importação de arquivo CSV. O cadastro individual é ideal para equipes pequenas; a importação é recomendada para bases maiores.</p>
-
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem;">
-      <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem;">
-        <h4 style="color: var(--white); margin-bottom: 1rem; font-weight: 500;">📝 Cadastro Individual</h4>
-        <p style="font-size: 0.85rem; color: var(--muted); line-height: 1.7;">Em Colaboradores → Novo colaborador, preencha: nome completo, número de WhatsApp (com DDI +55), e-mail (opcional) e departamento. Clique em Salvar — o colaborador já será incluído no próximo envio semanal.</p>
-      </div>
-      <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem;">
-        <h4 style="color: var(--white); margin-bottom: 1rem; font-weight: 500;">📁 Importação CSV</h4>
-        <p style="font-size: 0.85rem; color: var(--muted); line-height: 1.7;">Clique em Importar CSV, faça upload do arquivo e mapeie as colunas (nome, telefone, e-mail, departamento). O sistema exibe uma prévia antes de confirmar. Limite de 5.000 colaboradores por operação.</p>
-      </div>
-    </div>
-
-    <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.5rem; margin-top: 1.5rem;">
-      <div style="font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem;">Exemplo de arquivo CSV</div>
-      <div style="font-family: 'DM Mono', monospace; font-size: 0.78rem; color: var(--teal-light); line-height: 2;">
-        <div style="color: var(--muted)">NOME · TELEFONE · EMAIL · DEPARTAMENTO</div>
-        <div>Ana Paula Ferreira · +5511998765432 · ana@empresa.com · Financeiro</div>
-        <div>Carlos Eduardo Lima · +5521987654321 · — · Operações</div>
-        <div>Mariana Souza Costa · +5531976543210 · mariana@empresa.com · TI</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 1.5 BOT WHATSAPP -->
-<div class="divider"></div>
-<section id="sec5" class="section">
-  <div class="section-inner">
-    <div class="section-label">Seção 1.5</div>
-    <h2 class="section-title">Como Funciona<br>o Bot WhatsApp</h2>
-    <p class="section-desc">O bot do Nexus é o canal principal de coleta de dados de bem-estar dos colaboradores. Toda segunda-feira, no horário configurado pela empresa, o sistema envia automaticamente uma mensagem para cada colaborador ativo.</p>
-
-    <div class="chat-mockup">
-      <div class="chat-header">
-        <div class="chat-avatar">🧠</div>
-        <div class="chat-header-info">
-          <h5>Nexus · Check-in Semanal</h5>
-          <span>● online</span>
-        </div>
-      </div>
-      <div class="chat-messages" id="chatMessages">
-        <div class="msg bot">
-          <span class="q-label">1 de 5 — Investimento</span>
-          Olá! 👋 É hora do seu check-in semanal. São apenas 5 perguntas rápidas — suas respostas são anônimas.<br><br>
-          Como você sente que seu tempo foi investido hoje?
-          <div class="msg-time">08:00 ✓✓</div>
-        </div>
-        <div class="msg user">
-          Aprendi bastante, mas senti que algumas reuniões não tinham sentido.
-          <div class="msg-time">08:03 ✓✓</div>
-        </div>
-        <div class="msg bot">
-          <span class="q-label">2 de 5 — Fronteiras</span>
-          Você sentiu que "levou o trabalho para o jantar" ontem? (Sim / Não)
-          <div class="msg-time">08:03 ✓✓</div>
-        </div>
-        <div class="msg user">
-          Sim
-          <div class="msg-time">08:04 ✓✓</div>
-        </div>
-        <div class="msg bot">
-          <span class="q-label">5 de 5 — Recursos</span>
-          Você sente que seus recursos (tempo e energia) são suficientes para a demanda atual? (Sim / Não / Mais ou menos)
-          <div class="msg-time">08:06 ✓✓</div>
-        </div>
-        <div class="msg user">
-          Mais ou menos
-          <div class="msg-time">08:07 ✓✓</div>
-        </div>
-        <div class="msg bot">
-          Perfeito! ✅ Seu check-in foi registrado. Obrigado por contribuir com a saúde organizacional. Até a próxima semana! 💚
-          <div class="msg-time">08:07 ✓✓</div>
-        </div>
-      </div>
-    </div>
-
-    <h3 style="font-family: 'Playfair Display', serif; color: var(--white); font-size: 1.4rem; margin: 2.5rem 0 1.5rem;">As 5 Perguntas de Ouro</h3>
-
-    <div class="gold-questions">
-      <div class="gold-q">
-        <div class="dim">Investimento</div>
-        <p>"Como você sente que seu tempo foi investido hoje?"</p>
-        <div class="measure">Mede: Sentido vs. alienação no trabalho</div>
-      </div>
-      <div class="gold-q">
-        <div class="dim">Fronteiras</div>
-        <p>"Você sentiu que 'levou o trabalho para o jantar' ontem?"</p>
-        <div class="measure">Mede: Invasão do espaço privado pelas demandas profissionais</div>
-      </div>
-      <div class="gold-q">
-        <div class="dim">Autonomia</div>
-        <p>"Qual foi a última vez que você teve autonomia em uma decisão?"</p>
-        <div class="measure">Mede: Desamparo aprendido e controle sobre as próprias tarefas</div>
-      </div>
-      <div class="gold-q">
-        <div class="dim">Clima</div>
-        <p>"Como você descreveria o 'clima' da sua equipe hoje em uma palavra?"</p>
-        <div class="measure">Mede: Análise de sentimentos e dinâmica de grupo</div>
-      </div>
-      <div class="gold-q" style="grid-column: 1 / -1;">
-        <div class="dim">Recursos</div>
-        <p>"Você sente que seus recursos (tempo/energia) são suficientes para a demanda?"</p>
-        <div class="measure">Mede: Sobrecarga direta e risco de burnout</div>
-      </div>
-    </div>
-
-    <div class="callout tip" style="margin-top: 2rem;">
-      <div class="callout-icon">🔒</div>
-      <div class="callout-content">
-        <h5>Privacidade Garantida</h5>
-        <p>As respostas dos colaboradores são associadas a um código anônimo rotativo (pseudonym_id), diferente a cada semana. O RH visualiza apenas médias agregadas por departamento, jamais dados individuais. O nome do colaborador nunca é vinculado ao seu score.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 1.6 DASHBOARD -->
-<div class="divider"></div>
-<section id="sec6" class="section">
-  <div class="section-inner">
-    <div class="section-label">Seção 1.6</div>
-    <h2 class="section-title">Usando o<br>Dashboard</h2>
-    <p class="section-desc">O Dashboard é o centro de controle do Nexus. Ele apresenta os dados de bem-estar dos colaboradores de forma visual, agregada por departamento, permitindo identificar rapidamente quais equipes precisam de atenção.</p>
-
-    <h4 style="color: var(--white); margin-bottom: 1rem; font-weight: 500; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;">Cards de Risco</h4>
-
-    <div class="risk-cards">
-      <div class="risk-card green">
-        <div class="risk-dot"></div>
-        <h4>Saudável</h4>
-        <p>Score ≥ 7.0<br>Manter e celebrar</p>
-      </div>
-      <div class="risk-card yellow">
-        <div class="risk-dot"></div>
-        <h4>Atenção</h4>
-        <p>Score 5.0–6.9<br>Monitorar de perto</p>
-      </div>
-      <div class="risk-card red">
-        <div class="risk-dot"></div>
-        <h4>Risco</h4>
-        <p>Score 3.0–4.9<br>Intervenção planejada</p>
-      </div>
-      <div class="risk-card pink">
-        <div class="risk-dot"></div>
-        <h4>Crítico</h4>
-        <p>Score &lt; 3.0<br>Intervenção imediata</p>
-      </div>
-    </div>
-
-    <table class="fancy-table">
-      <thead>
-        <tr>
-          <th>Nível</th>
-          <th>Score</th>
-          <th>Ação Recomendada</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td style="color: #4caf7d">● Saudável</td>
-          <td>7.0 – 10.0</td>
-          <td style="color: var(--muted)">Manutenção — continue monitorando e celebrando boas práticas</td>
-        </tr>
-        <tr>
-          <td style="color: var(--gold)">● Atenção</td>
-          <td>5.0 – 6.9</td>
-          <td style="color: var(--muted)">Identificar dimensões em queda, conversa com lideranças</td>
-        </tr>
-        <tr>
-          <td style="color: #dc5050">● Risco</td>
-          <td>3.0 – 4.9</td>
-          <td style="color: var(--muted)">Programa de bem-estar, ajuste de carga, suporte de RH</td>
-        </tr>
-        <tr>
-          <td style="color: var(--pink)">▲ Crítico</td>
-          <td>0 – 2.9</td>
-          <td style="color: var(--muted)">Suporte psicológico imediato, avaliação de afastamentos preventivos</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="callout tip">
-      <div class="callout-icon">📊</div>
-      <div class="callout-content">
-        <h5>Dados Suprimidos (—)</h5>
-        <p>O símbolo "—" aparece quando um departamento teve menos de 5 respondentes na semana. Esta é uma medida de proteção de privacidade (k-anonimato) exigida pela LGPD — com menos de 5 pessoas, seria possível identificar indivíduos pelos scores.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 1.7 LAUDO -->
-<div class="divider"></div>
-<section id="sec7" class="section">
-  <div class="section-inner">
-    <div class="section-label">Seção 1.7</div>
-    <h2 class="section-title">Gerando o<br>Laudo NR-1</h2>
-    <p class="section-desc">O Laudo NR-1 é o documento oficial de conformidade gerado pela plataforma. Ele consolida os dados coletados em um período selecionado e serve como evidência documental do cumprimento das obrigações da NR-1/Portaria 1.419/2024 perante o MTE.</p>
-
-    <div class="laudo-steps">
-      <div class="laudo-step">
-        <div class="laudo-step-num">1</div>
-        <h4>Acesse Laudo NR-1</h4>
-        <p>No menu lateral, clique em "Laudo NR-1".</p>
-      </div>
-      <div class="laudo-step">
-        <div class="laudo-step-num">2</div>
-        <h4>Selecione o período</h4>
-        <p>Escolha o intervalo de semanas que deseja consolidar no laudo.</p>
-      </div>
-      <div class="laudo-step">
-        <div class="laudo-step-num">3</div>
-        <h4>Revise e assine</h4>
-        <p>Confira os dados apresentados e adicione as assinaturas digitais dos responsáveis.</p>
-      </div>
-      <div class="laudo-step">
-        <div class="laudo-step-num">4</div>
-        <h4>Gere o PDF</h4>
-        <p>Clique em "Gerar Laudo". O documento recebe hash SHA-256 para integridade.</p>
-      </div>
-      <div class="laudo-step">
-        <div class="laudo-step-num">5</div>
-        <h4>Arquive com segurança</h4>
-        <p>Salve o PDF gerado. Recomenda-se arquivar por no mínimo 5 anos.</p>
-      </div>
-      <div class="laudo-step" style="background: rgba(14,138,138,0.08); border-color: rgba(14,138,138,0.25);">
-        <div class="laudo-step-num" style="color: var(--teal-light); border-color: rgba(14,138,138,0.4);">✓</div>
-        <h4 style="color: var(--teal-light)">GRO-PGR válido</h4>
-        <p>Documento aceito como evidência pelo Ministério do Trabalho e Emprego.</p>
-      </div>
-    </div>
-
-    <div class="callout warning" style="margin-top: 2rem;">
-      <div class="callout-icon">📁</div>
-      <div class="callout-content">
-        <h5>Guarde o PDF Gerado</h5>
-        <p>Este documento comprova perante fiscalização do MTE que sua empresa está em conformidade com a NR-1/Portaria 1.419/2024. Recomendamos gerar um laudo a cada trimestre e arquivá-lo por no mínimo 5 anos.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 1.8 GESTORES RH -->
-<div class="divider"></div>
-<section class="section">
-  <div class="section-inner">
-    <div class="section-label">Seção 1.8</div>
-    <h2 class="section-title">Convidando<br>Gestores RH</h2>
-    <p class="section-desc">Além do Administrador principal, é possível criar contas de Gestor RH para outros membros da equipe de pessoas que precisam acessar o dashboard e gerar laudos, sem necessidade de acesso às configurações avançadas.</p>
-
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
-      <div>
-        <h4 style="color: var(--white); margin-bottom: 1.25rem; font-weight: 500;">Como convidar</h4>
-        <div class="steps">
-          <div class="step">
-            <div class="step-left">
-              <div class="step-num">1</div>
-              <div class="step-line"></div>
-            </div>
-            <div class="step-body">
-              <p>Acesse <strong style="color: var(--white)">Configurações</strong> no menu lateral e selecione a aba <strong style="color: var(--white)">Gestores</strong>.</p>
-            </div>
+<!-- ─── SOBRE ─── -->
+<section class="sobre" id="sobre">
+  <div class="container">
+    <div class="sobre-grid">
+      <div class="sobre-text fade-in">
+        <div class="section-label">Nossa História</div>
+        <h2>Um lugar preparado para o encontro com Deus</h2>
+        <br>
+        <p>O nome <strong>Cenáculo</strong> vem do Aposento Alto — o lugar sagrado onde os discípulos se reuniram, onde a Última Ceia aconteceu e onde o Espírito Santo desceu com poder no dia de Pentecostes.</p>
+        <p>Esse mesmo espírito de comunhão, oração e expectativa é o que buscamos cultivar. Somos uma comunidade de pessoas comuns, transformadas pelo amor extraordinário de Deus, comprometidas com o evangelismo e o cuidado uns pelos outros.</p>
+        <p>Aqui você encontrará <strong>acolhimento sem julgamento</strong>, <strong>palavra que transforma</strong> e <strong>pessoas que caminham juntas</strong> na fé.</p>
+        <div class="sobre-pillars">
+          <div class="pillar">
+            <span class="pillar-icon">🕯️</span>
+            <h4>Oração</h4>
+            <p>Nosso sustento e fundamento</p>
           </div>
-          <div class="step">
-            <div class="step-left">
-              <div class="step-num">2</div>
-              <div class="step-line"></div>
-            </div>
-            <div class="step-body">
-              <p>Clique no botão <strong style="color: var(--white)">Convidar gestor</strong>.</p>
-            </div>
+          <div class="pillar">
+            <span class="pillar-icon">📖</span>
+            <h4>Palavra</h4>
+            <p>Luz para os nossos passos</p>
           </div>
-          <div class="step">
-            <div class="step-left">
-              <div class="step-num">3</div>
-              <div class="step-line"></div>
-            </div>
-            <div class="step-body">
-              <p>Preencha: nome completo, e-mail corporativo e senha inicial (o gestor poderá alterá-la após o primeiro login).</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-left">
-              <div class="step-num">4</div>
-            </div>
-            <div class="step-body">
-              <p>Clique em <strong style="color: var(--white)">Criar gestor</strong>. O gestor já pode fazer login imediatamente em app.paramim.com.br.</p>
-            </div>
+          <div class="pillar">
+            <span class="pillar-icon">🤝</span>
+            <h4>Comunhão</h4>
+            <p>Caminhamos juntos</p>
           </div>
         </div>
       </div>
-      <div>
-        <h4 style="color: var(--white); margin-bottom: 1.25rem; font-weight: 500;">Diferença de permissões</h4>
-        <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;">
-          <table class="fancy-table" style="margin: 0;">
-            <thead>
-              <tr>
-                <th>Funcionalidade</th>
-                <th>Gestor</th>
-                <th>Admin</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Dashboard</td>
-                <td style="color: #4caf7d">✓</td>
-                <td style="color: #4caf7d">✓</td>
-              </tr>
-              <tr>
-                <td>Colaboradores</td>
-                <td style="color: #4caf7d">✓</td>
-                <td style="color: #4caf7d">✓</td>
-              </tr>
-              <tr>
-                <td>Laudos NR-1</td>
-                <td style="color: #4caf7d">✓</td>
-                <td style="color: #4caf7d">✓</td>
-              </tr>
-              <tr>
-                <td>Convidar gestores</td>
-                <td style="color: var(--pink)">✕</td>
-                <td style="color: #4caf7d">✓</td>
-              </tr>
-              <tr>
-                <td>Configurações avançadas</td>
-                <td style="color: var(--pink)">✕</td>
-                <td style="color: #4caf7d">✓</td>
-              </tr>
-            </tbody>
-          </table>
+      <div class="sobre-visual fade-in">
+        <div class="cross-glow"></div>
+        <div class="cross-icon"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MISSÃO ─── -->
+<section class="missao" id="missao">
+  <div class="container">
+    <div class="section-label fade-in">O que fazemos</div>
+    <h2 class="fade-in">Nossa missão é levar esperança<br>a cada coração</h2>
+    <div class="missao-cards">
+      <div class="missao-card fade-in">
+        <div class="card-number">01</div>
+        <h3>Evangelismo</h3>
+        <p>Compartilhamos o Evangelho de Jesus Cristo com amor e autenticidade, alcançando pessoas onde elas estão — nas ruas, nas redes sociais e nas comunidades locais.</p>
+      </div>
+      <div class="missao-card fade-in">
+        <div class="card-number">02</div>
+        <h3>Discipulado</h3>
+        <p>Crescer na fé é uma jornada. Oferecemos grupos de estudo bíblico, mentorias e encontros semanais para que cada pessoa avance em sua caminhada com Deus.</p>
+      </div>
+      <div class="missao-card fade-in">
+        <div class="card-number">03</div>
+        <h3>Serviço</h3>
+        <p>Fé sem obras é morta. Servimos nossa comunidade através de ações sociais, visitas a hospitais, suporte a famílias em vulnerabilidade e missões locais.</p>
+      </div>
+      <div class="missao-card fade-in">
+        <div class="card-number">04</div>
+        <h3>Adoração</h3>
+        <p>Nos reunimos para adorar — com cânticos, silêncio, contemplação e gratidão. A adoração é o centro de tudo que fazemos, o coração pulsante do Cenáculo.</p>
+      </div>
+      <div class="missao-card fade-in">
+        <div class="card-number">05</div>
+        <h3>Intercessão</h3>
+        <p>Acreditamos no poder da oração. Temos grupos de intercessão que oram pelo Brasil, pelas nações e por cada pedido de oração que chega até nós.</p>
+      </div>
+      <div class="missao-card fade-in">
+        <div class="card-number">06</div>
+        <h3>Restauração</h3>
+        <p>Jesus veio curar os quebrantados. Oferecemos acolhimento, aconselhamento pastoral e grupos de restauração para quem passa por dores e desafios.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── VERSÍCULO DA SEMANA ─── -->
+<section class="versiculo" id="palavra">
+  <div class="versiculo-container fade-in">
+    <div class="section-label" style="justify-content:center">Palavra da Semana</div>
+    <span class="quote-mark">"</span>
+    <blockquote>
+      "Porque Deus tanto amou o mundo que deu o seu Filho Unigênito, para que todo o que nele crer não pereça, mas tenha a vida eterna."
+    </blockquote>
+    <cite>João 3:16</cite>
+
+    <div class="devocional-grid" style="margin-top:4rem">
+      <div class="devocional-card fade-in">
+        <span class="devocional-tag">Devoção · Segunda</span>
+        <h4>O Amor que não Desiste</h4>
+        <p>O amor de Deus não é condicional. Ele nos amou enquanto ainda éramos pecadores. Hoje, medite sobre a profundidade desse amor que vai além de qualquer compreensão humana.</p>
+      </div>
+      <div class="devocional-card fade-in">
+        <span class="devocional-tag">Reflexão · Quarta</span>
+        <h4>Entregue Suas Cargas</h4>
+        <p>"Lançai sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós." (1 Pedro 5:7) — Você não precisa carregar o peso do mundo. Há um Pai que cuida de você.</p>
+      </div>
+      <div class="devocional-card fade-in">
+        <span class="devocional-tag">Oração · Sexta</span>
+        <h4>Manhã de Encontro</h4>
+        <p>Inicie seu dia no silêncio da presença de Deus. Antes das redes sociais, antes das notícias — deixe a primeira voz que você ouve ser a de Deus.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EVENTOS ─── -->
+<section class="eventos" id="eventos">
+  <div class="container">
+    <div class="section-label fade-in">Agenda</div>
+    <h2 class="fade-in">Próximos Encontros</h2>
+    <div class="eventos-list">
+
+      <div class="evento-item fade-in">
+        <div class="evento-date">
+          <div class="day">18</div>
+          <div class="month">Jun</div>
+        </div>
+        <div class="evento-info">
+          <h4>Culto de Oração e Clamor</h4>
+          <p>Terça-feira · 19h30 · Sala Principal · Todos são bem-vindos</p>
+        </div>
+        <span class="evento-badge">Presencial</span>
+      </div>
+
+      <div class="evento-item fade-in">
+        <div class="evento-date">
+          <div class="day">21</div>
+          <div class="month">Jun</div>
+        </div>
+        <div class="evento-info">
+          <h4>Célula de Jovens — Identidade em Cristo</h4>
+          <p>Sexta-feira · 20h00 · Online via Zoom · Para 15 a 35 anos</p>
+        </div>
+        <span class="evento-badge">Online</span>
+      </div>
+
+      <div class="evento-item fade-in">
+        <div class="evento-date">
+          <div class="day">22</div>
+          <div class="month">Jun</div>
+        </div>
+        <div class="evento-info">
+          <h4>Culto de Adoração — Domingo</h4>
+          <p>Domingo · 10h00 e 18h00 · Santuário · Transmissão ao vivo</p>
+        </div>
+        <span class="evento-badge">Híbrido</span>
+      </div>
+
+      <div class="evento-item fade-in">
+        <div class="evento-date">
+          <div class="day">28</div>
+          <div class="month">Jun</div>
+        </div>
+        <div class="evento-info">
+          <h4>Ação Social — Distribuição de Cestas</h4>
+          <p>Sábado · 08h00 · Ponto de Encontro · Voluntários bem-vindos</p>
+        </div>
+        <span class="evento-badge">Missão</span>
+      </div>
+
+      <div class="evento-item fade-in">
+        <div class="evento-date">
+          <div class="day">05</div>
+          <div class="month">Jul</div>
+        </div>
+        <div class="evento-info">
+          <h4>Retiro Espiritual — "Aposento Alto"</h4>
+          <p>Fim de semana · Sexta a Domingo · Sítio Serra Verde · Vagas limitadas</p>
+        </div>
+        <span class="evento-badge">Retiro</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── COMUNIDADE ─── -->
+<section class="comunidade" id="comunidade">
+  <div class="container">
+    <div class="section-label fade-in">Nossa Comunidade</div>
+    <h2 class="fade-in">Vidas transformadas pelo amor de Deus</h2>
+
+    <div class="stats-row fade-in">
+      <div class="stat-card">
+        <div class="stat-number">850+</div>
+        <div class="stat-label">Membros Ativos</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">34</div>
+        <div class="stat-label">Grupos de Célula</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">12</div>
+        <div class="stat-label">Anos de Missão</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">5k+</div>
+        <div class="stat-label">Pedidos de Oração</div>
+      </div>
+    </div>
+
+    <div class="testimonials" style="margin-top:3rem">
+      <div class="testimonial fade-in">
+        <p>Cheguei ao Cenáculo no momento mais difícil da minha vida. Encontrei aqui não apenas palavras, mas pessoas que ficaram ao meu lado e me ajudaram a enxergar a mão de Deus em tudo.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AM</div>
+          <div class="author-info">
+            <strong>Ana Moreira</strong>
+            <span>Membro há 4 anos</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial fade-in">
+        <p>Nunca tinha ido a uma igreja. Um amigo me convidou para uma célula e desde o primeiro dia me senti em casa. A palavra que ouvi transformou minha vida completamente.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">RC</div>
+          <div class="author-info">
+            <strong>Rafael Costa</strong>
+            <span>Membro há 2 anos</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial fade-in">
+        <p>O grupo de intercessão do Cenáculo orou por minha família por meses. Hoje posso testemunhar que Deus é fiel. Não tenho palavras para descrever o que essa comunidade significa para mim.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JS</div>
+          <div class="author-info">
+            <strong>Juliana Santos</strong>
+            <span>Membro há 6 anos</span>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 1.9 LGPD -->
-<div class="divider"></div>
-<section id="sec8" class="section">
-  <div class="section-inner">
-    <div class="section-label">Seção 1.9</div>
-    <h2 class="section-title">LGPD e<br>Privacidade</h2>
-    <p class="section-desc">O Nexus foi projetado desde sua arquitetura para proteger a privacidade dos colaboradores e garantir conformidade com a Lei Geral de Proteção de Dados (LGPD — Lei 13.709/2018).</p>
-
-    <div class="privacy-grid">
-      <div class="privacy-col yes">
-        <h4>✓ O que é coletado</h4>
-        <div class="privacy-item">Número de telefone (armazenado apenas como hash HMAC-SHA256 — não reversível)</div>
-        <div class="privacy-item">Respostas em texto livre por dimensão (investimento, fronteiras, autonomia, clima, recursos) — processadas por NLP e convertidas em scores normalizados</div>
-        <div class="privacy-item">Data/semana da resposta (código ISO da semana, não data e hora exata)</div>
+<!-- ─── PEDIDO DE ORAÇÃO ─── -->
+<section class="oracao" id="oracao">
+  <div class="container">
+    <div class="section-label" style="justify-content:center" class="fade-in">Intercessão</div>
+    <h2 class="fade-in">Podemos orar por você</h2>
+    <br>
+    <p class="fade-in">Nada é grande demais ou pequeno demais para ser trazido a Deus em oração. Compartilhe seu pedido conosco — nossa equipe de intercessão orará por você com todo o amor e cuidado.</p>
+    <form class="prayer-form fade-in" onsubmit="handlePrayer(event)">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        <div class="form-group">
+          <label>Seu nome</label>
+          <input type="text" placeholder="Como podemos te chamar?">
+        </div>
+        <div class="form-group">
+          <label>E-mail (opcional)</label>
+          <input type="email" placeholder="para@receberatualizacoes.com">
+        </div>
       </div>
-      <div class="privacy-col no">
-        <h4>✕ O que NÃO é coletado</h4>
-        <div class="privacy-item">Nome do colaborador vinculado ao score</div>
-        <div class="privacy-item">Localização geográfica ou dados de dispositivo</div>
-        <div class="privacy-item">Histórico de conversas fora do check-in</div>
-        <div class="privacy-item">Dados de saúde diagnósticos ou registros médicos</div>
-        <div class="privacy-item">Informações pessoais além do necessário para o envio</div>
+      <div class="form-group">
+        <label>Seu pedido de oração</label>
+        <textarea rows="5" placeholder="Compartilhe o que está em seu coração. Este espaço é seguro e confidencial..."></textarea>
       </div>
-    </div>
+      <button type="submit">✦ Enviar Pedido de Oração</button>
+    </form>
+  </div>
+</section>
 
-    <h4 style="color: var(--white); margin: 2.5rem 0 1.25rem; font-weight: 500;">Checklist de Conformidade</h4>
-    <div class="compliance-badges">
-      <div class="badge">✓ Art. 12 LGPD — dado anonimizado</div>
-      <div class="badge">✓ Art. 18 LGPD — direito ao esquecimento</div>
-      <div class="badge">✓ NR-1 Anexo I — monitoramento documentado</div>
-      <div class="badge">✓ Portaria 1.419/2024 — GRO-PGR via Laudo SHA-256</div>
+<!-- ─── CTA FINAL ─── -->
+<section class="cta-final">
+  <div class="container">
+    <div class="section-label" style="justify-content:center" class="fade-in">Dê o primeiro passo</div>
+    <h2 class="fade-in">Você é esperado aqui</h2>
+    <p class="fade-in">Independente de onde você está em sua jornada espiritual, há um lugar para você no Cenáculo. Venha como você é — Deus cuida do resto.</p>
+    <div class="hero-actions fade-in">
+      <a href="#eventos" class="btn-primary">Ver Próximos Encontros</a>
+      <a href="#oracao" class="btn-ghost">Fale Conosco</a>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
-<div class="divider"></div>
-<footer class="footer">
-  <div class="footer-logo">
-    <div class="hero-logo-brain" style="width: 36px; height: 36px; font-size: 1rem;">🧠</div>
-    <span class="hero-logo-text" style="font-size: 1.1rem;">Nexus</span>
-  </div>
-  <p>Guia Completo do Sistema · Para Clientes · Versão 1.0 · Maio de 2026<br>
-  <span style="opacity: 0.5;">Phronesis Saúde Psicossocial · Confidencial</span></p>
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-logo">✦ Cenáculo</div>
+  <p class="footer-verse">"E perseveravam na doutrina dos apóstolos, na comunhão, no partir do pão e nas orações." — Atos 2:42</p>
+  <ul class="footer-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#missao">Missão</a></li>
+    <li><a href="#palavra">Palavra</a></li>
+    <li><a href="#eventos">Eventos</a></li>
+    <li><a href="#comunidade">Comunidade</a></li>
+    <li><a href="#oracao">Oração</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 Cenáculo — Lugar de Encontro. Feito com fé e amor. ✦</p>
 </footer>
 
 <script>
-  // Intersection Observer for section animations
+  // Fade-in on scroll
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
       }
     });
-  }, { threshold: 0.1 });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-  document.querySelectorAll('.section-inner').forEach(el => observer.observe(el));
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
-  // Chat message animations
-  const chatObs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const msgs = entry.target.querySelectorAll('.msg');
-        msgs.forEach((msg, i) => {
-          setTimeout(() => msg.classList.add('visible'), i * 200);
-        });
-        chatObs.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.3 });
+  // Mobile menu
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links');
+    links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+    links.style.flexDirection = 'column';
+    links.style.position = 'absolute';
+    links.style.top = '64px';
+    links.style.left = '0';
+    links.style.right = '0';
+    links.style.background = 'rgba(26,15,46,0.97)';
+    links.style.padding = '1.5rem 2rem';
+    links.style.gap = '1.2rem';
+    links.style.borderBottom = '1px solid rgba(201,162,39,0.2)';
+  }
 
-  const chatEl = document.getElementById('chatMessages');
-  if (chatEl) chatObs.observe(chatEl);
+  // Prayer form
+  function handlePrayer(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.textContent = '✓ Pedido recebido — estamos orando por você!';
+    btn.style.background = 'linear-gradient(135deg, #2d7a4e, #3daa6e)';
+    btn.style.color = 'white';
+    setTimeout(() => {
+      btn.textContent = '✦ Enviar Pedido de Oração';
+      btn.style.background = '';
+      btn.style.color = '';
+      e.target.reset();
+    }, 4000);
+  }
 
-  // Nav dots
-  const sections = ['sec0', 'sec1', 'sec2', 'sec3', 'sec4', 'sec5', 'sec6', 'sec7', 'sec8'];
-  const dots = document.querySelectorAll('.nav-dot');
-
-  const sectionObs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const idx = sections.indexOf(entry.target.id);
-        if (idx >= 0) {
-          dots.forEach(d => d.classList.remove('active'));
-          if (dots[idx]) dots[idx].classList.add('active');
-        }
-      }
-    });
-  }, { threshold: 0.4 });
-
-  sections.forEach(id => {
-    const el = document.getElementById(id);
-    if (el) sectionObs.observe(el);
-  });
-
-  // Dot click navigation
-  dots.forEach((dot, i) => {
-    dot.addEventListener('click', () => {
-      const id = sections[i];
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    });
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 50) {
+      nav.style.padding = '0.8rem 3rem';
+    } else {
+      nav.style.padding = '1.2rem 3rem';
+    }
   });
 </script>
 </body>

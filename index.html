@@ -623,6 +623,25 @@
     white-space: nowrap;
   }
 
+  .evento-join {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--deep);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    padding: 0.6rem 1.4rem;
+    border-radius: 2rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 18px rgba(201,162,39,0.25);
+  }
+
+  .evento-join:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 26px rgba(201,162,39,0.4);
+  }
+
   /* ─── ORAÇÃO ─── */
   .oracao {
     background: linear-gradient(180deg, var(--deep) 0%, var(--deep-mid) 100%);
@@ -944,7 +963,6 @@
   <a href="#inicio" class="nav-logo">✦ Cenáculo</a>
   <ul class="nav-links">
     <li><a href="#sobre">Sobre</a></li>
-    <li><a href="#missao">Missão</a></li>
     <li><a href="#palavra">Palavra</a></li>
     <li><a href="#eventos">Eventos</a></li>
     <li><a href="#comunidade">Comunidade</a></li>
@@ -962,14 +980,13 @@
   <div class="hero-content">
     <div class="hero-eyebrow">Bem-vindo ao</div>
     <h1>Cenáculo</h1>
-    <p class="hero-sub">Lugar de Encontro, Oração e Transformação</p>
+    <p class="hero-sub">Lugar de Encontro, Oração e Edificação</p>
     <blockquote class="hero-verse">
       "Onde dois ou três estiverem reunidos em meu nome, aí estou no meio deles."
       <cite>— Mateus 18:20</cite>
     </blockquote>
     <div class="hero-actions">
-      <a href="#sobre" class="btn-primary">Conheça o Cenáculo</a>
-      <a href="#oracao" class="btn-ghost">Enviar Pedido de Oração</a>
+      <a href="#sobre" class="btn-primary">Saiba Mais</a>
     </div>
   </div>
 </section>
@@ -979,12 +996,13 @@
   <div class="container">
     <div class="sobre-grid">
       <div class="sobre-text fade-in">
-        <div class="section-label">Nossa História</div>
+        <div class="section-label">Nosso Chamado</div>
         <h2>Um lugar preparado para o encontro com Deus</h2>
         <br>
         <p>O nome <strong>Cenáculo</strong> vem do Aposento Alto — o lugar sagrado onde os discípulos se reuniram, onde a Última Ceia aconteceu e onde o Espírito Santo desceu com poder no dia de Pentecostes.</p>
-        <p>Esse mesmo espírito de comunhão, oração e expectativa é o que buscamos cultivar. Somos uma comunidade de pessoas comuns, transformadas pelo amor extraordinário de Deus, comprometidas com o evangelismo e o cuidado uns pelos outros.</p>
-        <p>Aqui você encontrará <strong>acolhimento sem julgamento</strong>, <strong>palavra que transforma</strong> e <strong>pessoas que caminham juntas</strong> na fé.</p>
+        <p>Esse mesmo espírito de comunhão, oração e expectativa é o que desejamos cultivar. Queremos ser uma comunidade de pessoas comuns, transformadas pelo amor extraordinário de Deus, comprometidas com o evangelismo e com o amor e a intercessão uns pelos outros.</p>
+        <p>Queremos, juntos, render nossas vidas ao maravilhoso Espírito Santo de Deus para que Ele nos revista com seu amor e seu poder e faça de nossas vidas aquilo que Ele desejar.</p>
+        <p>Queremos estar unidos à Santíssima Virgem Maria, dizendo como ela o nosso sim.</p>
         <div class="sobre-pillars">
           <div class="pillar">
             <span class="pillar-icon">🕯️</span>
@@ -1011,55 +1029,15 @@
   </div>
 </section>
 
-<!-- ─── MISSÃO ─── -->
-<section class="missao" id="missao">
-  <div class="container">
-    <div class="section-label fade-in">O que fazemos</div>
-    <h2 class="fade-in">Nossa missão é levar esperança<br>a cada coração</h2>
-    <div class="missao-cards">
-      <div class="missao-card fade-in">
-        <div class="card-number">01</div>
-        <h3>Evangelismo</h3>
-        <p>Compartilhamos o Evangelho de Jesus Cristo com amor e autenticidade, alcançando pessoas onde elas estão — nas ruas, nas redes sociais e nas comunidades locais.</p>
-      </div>
-      <div class="missao-card fade-in">
-        <div class="card-number">02</div>
-        <h3>Discipulado</h3>
-        <p>Crescer na fé é uma jornada. Oferecemos grupos de estudo bíblico, mentorias e encontros semanais para que cada pessoa avance em sua caminhada com Deus.</p>
-      </div>
-      <div class="missao-card fade-in">
-        <div class="card-number">03</div>
-        <h3>Serviço</h3>
-        <p>Fé sem obras é morta. Servimos nossa comunidade através de ações sociais, visitas a hospitais, suporte a famílias em vulnerabilidade e missões locais.</p>
-      </div>
-      <div class="missao-card fade-in">
-        <div class="card-number">04</div>
-        <h3>Adoração</h3>
-        <p>Nos reunimos para adorar — com cânticos, silêncio, contemplação e gratidão. A adoração é o centro de tudo que fazemos, o coração pulsante do Cenáculo.</p>
-      </div>
-      <div class="missao-card fade-in">
-        <div class="card-number">05</div>
-        <h3>Intercessão</h3>
-        <p>Acreditamos no poder da oração. Temos grupos de intercessão que oram pelo Brasil, pelas nações e por cada pedido de oração que chega até nós.</p>
-      </div>
-      <div class="missao-card fade-in">
-        <div class="card-number">06</div>
-        <h3>Restauração</h3>
-        <p>Jesus veio curar os quebrantados. Oferecemos acolhimento, aconselhamento pastoral e grupos de restauração para quem passa por dores e desafios.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ─── VERSÍCULO DA SEMANA ─── -->
 <section class="versiculo" id="palavra">
   <div class="versiculo-container fade-in">
-    <div class="section-label" style="justify-content:center">Palavra da Semana</div>
+    <div class="section-label" style="justify-content:center">Nossa Esperança</div>
     <span class="quote-mark">"</span>
     <blockquote>
-      "Porque Deus tanto amou o mundo que deu o seu Filho Unigênito, para que todo o que nele crer não pereça, mas tenha a vida eterna."
+      "A esperança não engana, porque o amor de Deus foi derramado em nossos corações pelo Espírito Santo que nos foi dado."
     </blockquote>
-    <cite>João 3:16</cite>
+    <cite>Romanos 5:5</cite>
 
     <div class="devocional-grid" style="margin-top:4rem">
       <div class="devocional-card fade-in">
@@ -1085,67 +1063,19 @@
 <section class="eventos" id="eventos">
   <div class="container">
     <div class="section-label fade-in">Agenda</div>
-    <h2 class="fade-in">Próximos Encontros</h2>
+    <h2 class="fade-in">Próximo Encontro</h2>
     <div class="eventos-list">
 
       <div class="evento-item fade-in">
         <div class="evento-date">
-          <div class="day">18</div>
+          <div class="day">19</div>
           <div class="month">Jun</div>
         </div>
         <div class="evento-info">
-          <h4>Culto de Oração e Clamor</h4>
-          <p>Terça-feira · 19h30 · Sala Principal · Todos são bem-vindos</p>
+          <h4>Encontro de Oração — O Reinício</h4>
+          <p>Sexta-feira · 19h40 · Online via Jitsi Meet</p>
         </div>
-        <span class="evento-badge">Presencial</span>
-      </div>
-
-      <div class="evento-item fade-in">
-        <div class="evento-date">
-          <div class="day">21</div>
-          <div class="month">Jun</div>
-        </div>
-        <div class="evento-info">
-          <h4>Célula de Jovens — Identidade em Cristo</h4>
-          <p>Sexta-feira · 20h00 · Online via Zoom · Para 15 a 35 anos</p>
-        </div>
-        <span class="evento-badge">Online</span>
-      </div>
-
-      <div class="evento-item fade-in">
-        <div class="evento-date">
-          <div class="day">22</div>
-          <div class="month">Jun</div>
-        </div>
-        <div class="evento-info">
-          <h4>Culto de Adoração — Domingo</h4>
-          <p>Domingo · 10h00 e 18h00 · Santuário · Transmissão ao vivo</p>
-        </div>
-        <span class="evento-badge">Híbrido</span>
-      </div>
-
-      <div class="evento-item fade-in">
-        <div class="evento-date">
-          <div class="day">28</div>
-          <div class="month">Jun</div>
-        </div>
-        <div class="evento-info">
-          <h4>Ação Social — Distribuição de Cestas</h4>
-          <p>Sábado · 08h00 · Ponto de Encontro · Voluntários bem-vindos</p>
-        </div>
-        <span class="evento-badge">Missão</span>
-      </div>
-
-      <div class="evento-item fade-in">
-        <div class="evento-date">
-          <div class="day">05</div>
-          <div class="month">Jul</div>
-        </div>
-        <div class="evento-info">
-          <h4>Retiro Espiritual — "Aposento Alto"</h4>
-          <p>Fim de semana · Sexta a Domingo · Sítio Serra Verde · Vagas limitadas</p>
-        </div>
-        <span class="evento-badge">Retiro</span>
+        <a href="https://meet.jit.si/CenaculoOReinicio2026" target="_blank" rel="noopener" class="evento-join">Entrar na Reunião</a>
       </div>
 
     </div>
@@ -1258,7 +1188,6 @@
   <p class="footer-verse">"E perseveravam na doutrina dos apóstolos, na comunhão, no partir do pão e nas orações." — Atos 2:42</p>
   <ul class="footer-links">
     <li><a href="#sobre">Sobre</a></li>
-    <li><a href="#missao">Missão</a></li>
     <li><a href="#palavra">Palavra</a></li>
     <li><a href="#eventos">Eventos</a></li>
     <li><a href="#comunidade">Comunidade</a></li>

@@ -103,7 +103,7 @@ input[type=range]{width:100%;accent-color:#ffd23f}
   transition:transform .05s,box-shadow .05s}
 .black.down{transform:translateY(4px);background:linear-gradient(180deg,#2a2a2e,#0b0b0c);
   box-shadow:0 1px 0 #000,0 3px 4px rgba(0,0,0,.6),inset 0 4px 8px rgba(0,0,0,.6)}
-.face{position:absolute;left:50%;transform:translateX(-50%);bottom:40px;width:88%;max-width:70px;pointer-events:none}
+.face{position:absolute;left:50%;transform:translateX(-50%);bottom:50px;width:86%;max-width:62px;pointer-events:none}
 .black .face{bottom:22px;width:96%}
 .face svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 100%}
 .down .face svg{animation:bop .28s ease-out}
@@ -113,8 +113,8 @@ input[type=range]{width:100%;accent-color:#ffd23f}
 .kb-lbl{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);font:800 10px/1 ui-monospace,monospace;color:#fff;background:#5b4a35;border-radius:4px;padding:2px 5px;pointer-events:none}
 .black .note-lbl{display:none}
 .black .kb-lbl{bottom:5px;background:#333;color:#ddd;font-size:9px}
-.name-lbl{position:absolute;left:0;right:0;top:10px;text-align:center;font:700 9px/1.1 system-ui;color:#a39a86;pointer-events:none;padding:0 2px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.black .name-lbl{color:#8a8a92;top:6px;font-size:8px}
+.name-lbl{position:absolute;left:0;right:0;top:auto;bottom:36px;text-align:center;font:800 10px/1.1 system-ui;color:#4a3d2a;pointer-events:none;padding:0 2px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.black .name-lbl{color:#e9e9ee;top:8px;bottom:auto;font-size:9px}
 
 /* Learning target */
 .key.target{animation:neon .42s infinite alternate}
@@ -145,6 +145,12 @@ input[type=range]{width:100%;accent-color:#ffd23f}
 .lamp{display:inline-block;width:10px;height:10px;border-radius:50%;background:#3a1a1a;margin-right:6px;vertical-align:middle;box-shadow:inset 0 1px 2px #000}
 .lamp.on{background:#ff4040;box-shadow:0 0 10px #ff4040}
 
+.editor{font-size:13px;color:#e9dcc4}
+.editor summary{cursor:pointer;font-weight:800;color:#d8b46a;font-size:12px;letter-spacing:.5px}
+.editor textarea,.editor input{width:100%;margin-top:6px;padding:8px;border-radius:8px;background:#0d0907;color:#fff;border:1px solid #5a3d22;font:13px ui-monospace,monospace}
+.editor .row input,.editor .row select{flex:1 1 120px;width:auto;margin-top:6px}
+.editor .btn{margin-top:6px}
+.ed-err{color:#ff8a8a;font-size:12px;min-height:14px;margin-top:4px}
 .tips{margin-top:16px;color:#b9add6;font-size:13px;line-height:1.55}
 .tips kbd{background:#2a2140;border:1px solid #4a3d6a;border-radius:4px;padding:1px 5px;font-size:12px;color:#fff}
 </style>
@@ -182,6 +188,13 @@ input[type=range]{width:100%;accent-color:#ffd23f}
           <div><label for="tempo">Andamento <span id="tempoV">100%</span></label><input type="range" id="tempo" min="50" max="150" value="100"></div>
           <div><label for="vol">Volume</label><input type="range" id="vol" min="0" max="100" value="80"></div>
         </div>
+        <details class="editor"><summary>✍️ Minha melodia (colar notas)</summary>
+          <textarea id="melTxt" rows="3" placeholder="Ex.: C5:1 E5:1 G5:.5 R:.5 A5:2   (nota:duração em tempos · R = pausa · C4 a B5)"></textarea>
+          <div class="row"><input id="melName" placeholder="Nome da música" maxlength="40">
+          <select id="melOwner"></select><input id="melBpm" type="number" min="40" max="220" value="110" title="BPM" style="width:70px"></div>
+          <div class="row"><button class="btn" id="melAdd">Adicionar música</button></div>
+          <div class="ed-err" id="melErr"></div>
+        </details>
         <div class="who" id="who"><span>Personagem tocando aparece aqui.</span></div>
       </div>
     </div>
@@ -316,40 +329,50 @@ function faceSVG(c){
    MÚSICAS (composições originais)
    ========================================================= */
 const SONGS=[
- {title:'Tema Principal do Solzinho',owner:10,bpm:104,
+ {title:'Tema Principal',owner:10,bpm:104,
   s:'C5:1 E5:1 G5:1 E5:.5 F5:.5 G5:2 A5:1 G5:.5 F5:.5 E5:1 C5:1 D5:1.5 E5:.5 D5:2 C5:1 E5:1 G5:1 A5:.5 B5:.5 G5:2 F5:1 E5:.5 D5:.5 C5:1 A4:1 G4:1 B4:1 C5:3'},
- {title:'Solo Rápido do Pixel',owner:13,bpm:140,
+ {title:'Solo Rápido',owner:13,bpm:140,
   s:'C5:.5 E5:.5 G5:.5 E5:.5 F5:.5 A5:.5 F5:.5 D5:.5 E5:.5 G5:.5 B5:.5 G5:.5 A5:1 G5:1 F5:.5 E5:.5 D5:.5 C5:.5 B4:.5 D5:.5 G4:1 C5:.5 E5:.5 G5:.5 E5:.5 C5:2'},
- {title:'Metais da Trombeta',owner:11,bpm:112,
+ {title:'Fanfarra de Metais',owner:11,bpm:112,
   s:'G4:.5 G4:.5 C5:1.5 G4:.5 E5:1 D5:.5 C5:.5 D5:2 G4:.5 G4:.5 D5:1.5 G4:.5 F5:1 E5:.5 D5:.5 E5:2 C5:.5 E5:.5 G5:1.5 E5:.5 F5:1 D5:1 C5:3'},
- {title:'Caixinha de Música da Estrela',owner:9,bpm:96,
+ {title:'Caixinha de Música',owner:9,bpm:96,
   s:'E5:1 G5:1 B5:1 A5:2 E5:1 F#5:1 G5:1 D5:1 E5:3 C5:1 E5:1 G5:1 F#5:2 B4:1 C5:1 D5:1 F#5:1 E5:3'},
  {title:'Groove Ácido',owner:7,bpm:120,
   s:'A4:.5 A4:.5 C5:.5 A4:.5 D#5:.5 D5:.5 C5:.5 A4:.5 G4:.5 G4:.5 A#4:.5 G4:.5 A4:1 R:1 A4:.5 C5:.5 E5:.5 A5:.5 G5:.5 E5:.5 D#5:.5 D5:.5 C5:.5 A4:.5 G4:.5 A#4:.5 A4:2'},
- {title:'Coral da Rosinha',owner:17,bpm:76,
+ {title:'Canto do Coral',owner:17,bpm:76,
   s:'E5:2 F5:1 G5:1 C5:2 D5:1 E5:1 F5:2 E5:1 D5:1 E5:4 A4:2 B4:1 C5:1 D5:2 G5:1 F5:1 E5:2 D5:2 C5:4'},
- {title:'Miado da Gatinha',owner:16,bpm:110,
+ {title:'Miado Feliz',owner:16,bpm:110,
   s:'G5:.5 E5:.5 G5:1 F#5:.5 D5:.5 E5:1 C5:.5 D5:.5 E5:.5 G5:.5 A5:1.5 G5:.5 F#5:.5 A5:.5 G5:1 E5:.5 D5:.5 C5:2'},
- {title:'Assobio do Fiu',owner:14,bpm:92,
+ {title:'Assobio no Parque',owner:14,bpm:92,
   s:'D5:1 G5:1.5 F#5:.5 G5:1 B5:1 A5:1.5 G5:.5 E5:2 D5:1 G5:1.5 A5:.5 B5:1 A5:.5 G5:.5 F#5:1 A5:1 G5:3'},
- {title:'Batida do Bumbo',owner:0,bpm:100,
+ {title:'Batida Grave',owner:0,bpm:100,
   s:'C4:1 C4:.5 G4:.5 C4:1 A#4:.5 G4:.5 C4:1 C4:.5 D#4:.5 F4:1 G4:1 C4:1 C4:.5 G4:.5 A#4:1 G4:.5 F4:.5 D#4:1 F4:1 C4:2'},
- {title:'Sussurro do Sombra',owner:19,bpm:70,
+ {title:'Sussurro Sombrio',owner:19,bpm:70,
   s:'A4:2 C5:2 B4:1 G#4:1 A4:2 E4:2 F4:2 E4:1 D#4:1 E4:4 A4:2 C5:2 E5:2 D#5:1 E5:1 F5:2 E5:1 B4:1 A4:4'},
- {title:'Sanfoninha do Barítono',owner:18,bpm:84,
+ {title:'Sanfoninha',owner:18,bpm:84,
   s:'C4:1 E4:1 G4:1 C5:2 B4:1 A4:1 G4:1 F4:2 E4:1 D4:1 E4:1 G4:2 C4:1 E4:1 G4:1 A4:2 G4:1 F4:1 D4:1 C4:3'},
- {title:'Cordas do Violino',owner:21,bpm:126,
+ {title:'Cordas Ligeiras',owner:21,bpm:126,
   s:'E5:.5 E5:.5 D5:.5 E5:.5 G5:1 E5:1 D5:.5 C5:.5 D5:.5 E5:.5 C5:1 A4:1 C5:.5 D5:.5 E5:.5 G5:.5 A5:.5 G5:.5 E5:.5 D5:.5 C5:2'},
-].map(song=>{
-  song.events=song.s.trim().split(/\s+/).map(tok=>{
-    const [n,d]=tok.split(':');const dur=parseFloat(d);
-    if(n==='R') return {n:null,d:dur};
-    const m=n.match(/^([A-G]#?)(\d)$/);const midi=12*(+m[2]+1)+NN.indexOf(m[1]);
-    return {n:midi-60,d:dur};
+].map(prepSong);
+function parseMelody(txt){
+  const FL={DB:'C#',EB:'D#',GB:'F#',AB:'G#',BB:'A#'};
+  const toks=txt.trim().split(/[\s,;|]+/).filter(Boolean);if(!toks.length)throw new Error('Cole pelo menos uma nota.');
+  return toks.map(tok=>{
+    const [rawN,rawD]=tok.split(':');const dur=rawD===undefined?1:parseFloat(rawD.replace(',','.'));
+    if(!(dur>0&&dur<=16))throw new Error(`Duração inválida em "${tok}"`);
+    const up=rawN.toUpperCase();if(up==='R'||up==='-')return {n:null,d:dur};
+    const m=up.match(/^([A-G])(#|B)?(\d)$/);if(!m)throw new Error(`Nota inválida: "${tok}" (use C5, F#4, Bb4…)`);
+    let nm=m[1]+(m[2]||'');if(m[2]==='B')nm=FL[nm]||nm;
+    let pc=NN.indexOf(nm),oct=+m[3];if(pc<0){/* Cb/Fb */pc=(NN.indexOf(m[1])+11)%12;if(m[1]==='C')oct--;}
+    const n=12*(oct+1)+pc-60;if(n<0||n>23)throw new Error(`"${tok}" fora do teclado (C4 a B5)`);
+    return {n,d:dur};
   });
+}
+function prepSong(song){
+  song.events=song.events||parseMelody(song.s);
   song.seq=song.events.filter(e=>e.n!==null);
   return song;
-});
+}
 
 /* =========================================================
    ÁUDIO (Web Audio API – síntese em tempo real)
@@ -562,7 +585,8 @@ function placeBlacks(){
 placeBlacks();window.addEventListener('resize',placeBlacks);
 
 /* selects */
-songSel.innerHTML='<option value="-1">— Toque livre —</option>'+SONGS.map((s,i)=>`<option value="${i}">${s.title}</option>`).join('');
+function fillSongs(){songSel.innerHTML='<option value="-1">— Toque livre —</option>'+SONGS.map((s,i)=>`<option value="${i}">${CHARS[s.owner].name} — ${s.title} (${CHARS[s.owner].desc})</option>`).join('');}
+fillSongs();
 timbreSel.innerHTML='<option value="key">🎹 Cada tecla = seu personagem</option><option value="owner">🎤 Dono da música (timbre original)</option>'+
   '<optgroup label="Tocar tudo com o timbre de…">'+CHARS.map((c,i)=>`<option value="${i}">${c.name} — ${c.desc}</option>`).join('')+'</optgroup>';
 
@@ -600,7 +624,7 @@ function setSustain(on){
 function releaseAll(){[...active.keys()].forEach(noteOff);setSustain(false);}
 function showWho(n,c){
   who.innerHTML=`<div class="mini sing">${faceSVG(c)}</div><div><b style="color:#fff">${c.name}</b> · ${c.desc}<br><span style="color:#d8b46a">♪ ${NOTES[n].name} (${NOTES[n].pt})</span></div>`;
-  if(!song&&!demoActive){ledMsg.className='led-msg';ledMsg.textContent=`♪ ${NOTES[n].name} ${NOTES[n].pt} · ${c.name.toUpperCase()} — ${c.desc}`;}
+  if(!song&&!demoActive){ledMsg.className='led-msg';ledMsg.textContent=`${c.name.toUpperCase()} — ${c.desc} · ♪ ${NOTES[n].name} ${NOTES[n].pt}`;}
 }
 
 /* pointer + glissando */
@@ -622,14 +646,16 @@ keysEl.addEventListener('pointerup',ptrUp);keysEl.addEventListener('pointercance
 keysEl.addEventListener('contextmenu',e=>e.preventDefault());
 
 /* teclado físico */
+const typing=e=>/^(INPUT|TEXTAREA)$/.test(e.target.tagName);
 window.addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.ctrlKey||e.metaKey||e.altKey||typing(e))return;
   if(e.code==='Space'){e.preventDefault();if(!e.repeat){ensureAudio();setSustain(true);}return;}
   const n=KEYMAP.indexOf(e.key.toLowerCase());
   if(n<0)return;e.preventDefault();if(e.repeat)return;
   noteOn(n,'k'+e.code);
 });
 window.addEventListener('keyup',e=>{
+  if(typing(e))return;
   if(e.code==='Space'){e.preventDefault();setSustain(false);return;}
   noteOff('k'+e.code);
 });
@@ -668,7 +694,7 @@ function renderLED(playIdx){
     ledScore.textContent='';ledBar.style.width='0';return;
   }
   const c=charFor(song.seq[0].n);
-  ledTitle.textContent=`${song.title} · ${timbreSel.value==='key'?'MULTI-TIMBRE':c.name}`;
+  ledTitle.textContent=`${CHARS[song.owner].name} — ${song.title} · ${timbreSel.value==='key'?'MULTI-TIMBRE':c.name+' ('+c.desc+')'}`;
   ledScore.textContent=`✔${hits} ✖${misses} · ${Math.min(pos,song.seq.length)}/${song.seq.length}`;
   ledSeq.innerHTML=song.seq.map((e,i)=>{
     let cl='';if(playIdx!==undefined){cl=i===playIdx?'play':i<playIdx?'ok':'';}else cl=i<pos?'ok':i===pos?'cur':'';
@@ -723,7 +749,7 @@ function playDemo(){
   ensureAudio();stopDemo();demoActive=true;clearTarget();
   const spb=60/(song.bpm*tempo.value/100),t0=ctx.currentTime+.15;
   let beat=0,idx=0;
-  msg(`▶ Demonstração: ${song.title} (${timbreSel.value==='key'?'cada tecla com seu personagem':charFor(0).name})`);
+  msg(`▶ Demonstração: ${CHARS[song.owner].name} — ${song.title} · ${timbreSel.value==='key'?'cada tecla com seu personagem':charFor(0).name+' ('+charFor(0).desc+')'}`);
   song.events.forEach(ev=>{
     const st=beat*spb,dur=ev.d*spb;beat+=ev.d;
     if(ev.n===null)return;
@@ -746,6 +772,21 @@ function stopDemo(){
 $('demoBtn').addEventListener('click',playDemo);
 $('stopBtn').addEventListener('click',()=>{stopDemo();msg(song?'Demonstração parada. Siga a luz neon.':'Pronto.');});
 
+/* editor de melodias do usuário (salvas neste navegador) */
+const melOwner=$('melOwner');melOwner.innerHTML=CHARS.map((c,i)=>`<option value="${i}">${c.name} — ${c.desc}</option>`).join('');
+const BUILTIN=SONGS.length;
+function loadMine(){try{return JSON.parse(localStorage.getItem('bbp_songs')||'[]');}catch(e){return [];}}
+function saveMine(){try{localStorage.setItem('bbp_songs',JSON.stringify(SONGS.slice(BUILTIN).map(({title,owner,bpm,s})=>({title,owner,bpm,s}))));}catch(e){}}
+loadMine().forEach(x=>{try{SONGS.push(prepSong(x));}catch(e){}});fillSongs();
+$('melAdd').addEventListener('click',()=>{
+  const err=$('melErr');err.textContent='';
+  try{
+    const s=$('melTxt').value;const song=prepSong({title:($('melName').value.trim()||'Minha Melodia')+' ★',owner:+melOwner.value,bpm:Math.min(220,Math.max(40,+$('melBpm').value||110)),s});
+    if(!song.seq.length)throw new Error('A melodia precisa de pelo menos uma nota.');
+    SONGS.push(song);saveMine();fillSongs();songSel.value=String(SONGS.length-1);timbreSel.value='owner';selectSong();
+    err.style.color='#8aff9e';err.textContent='Música adicionada! Ela fica salva neste navegador.';setTimeout(()=>{err.style.color='';err.textContent='';},2500);
+  }catch(e){err.textContent=e.message;}
+});
 renderLED();
 })();
 </script>
